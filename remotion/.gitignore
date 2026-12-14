@@ -1,0 +1,11 @@
+node_modules/
+out/
+backup/
+.remotion-tmp/
+src/videos/*_cam/
+src/videos/*_world/
+src/videos/*_mat/
+src/videos/*_char/
+src/videos/*_post/
+src/sandboxes/*/
+shorts/*/

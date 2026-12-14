@@ -25,6 +25,9 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 
 Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
 
+## Linux / cloud without a GPU
+`bash setup.sh` installs everything: ffmpeg, Python deps, the Remotion + three.js project in `remotion/`, the CC0 Kenney models and a headless Chrome for software WebGL (SwiftShader). It then type-checks. Add `--test` to render one still, or `--global` to also copy the skill to `~/.claude/skills/`. The skill is already installed for this repo at `.claude/skills/cartoon-3d-short/`. Details: `.claude/skills/cartoon-3d-short/CLOUD_LINUX.md`.
+
 ## Notes
 - Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
 - Story, characters and voice should always be your own. Use the references for the look, not the content.
