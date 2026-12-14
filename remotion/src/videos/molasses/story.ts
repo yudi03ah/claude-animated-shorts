@@ -200,7 +200,7 @@ const CAMS: Record<number, Key[]> = {
   13: [{ f: 1310, s: S13a }, { f: 1352, dur: 26, s: S13b }],
   14: [{ f: 1406, s: S14a }, { f: 1505, cut: true, s: S14b }],
   15: [{ f: 1586, s: S15a }, { f: 1677, cut: true, s: S15b }],
-  16: [{ f: 1751, s: S16a }, { f: 1813, dur: 26, s: S16b }],
+  16: [{ f: 1751, s: S16a }, { f: 1813, cut: true, s: S16b }],
   17: [{ f: 1866, s: S17a }, { f: 1958, cut: true, s: S17b }],
 };
 

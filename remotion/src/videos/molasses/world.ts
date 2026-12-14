@@ -588,7 +588,7 @@ export class World {
   }
 }
 
-const PSEG = 192, P0 = -4.9; // paint overlay: full ring from -4.9 rad, drawn partly
+const PSEG = 1536, P0 = -4.9; // paint overlay: full ring from -4.9 rad, drawn partly
 const easeOutQ = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 const PLATEX = 20.5, PLATEZ = -30.2;
 /** painted arc [a0, a1] of the tank wall in shot 7 (radians, 0 = toward the street): sweeps across the wide view,

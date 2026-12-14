@@ -37,3 +37,10 @@
 15 1590-1755 investigator: thin torn plate, chalkboard diagram of the pressure
 16 1755-1870 inspector, thick plate, many rivets, blueprint stamp
 17 1870-2020 kid with molasses on bread, the drip; crane out over the harbour
+
+## Delivery (2026-12-14)
+- `out/molasses/molasses_final.mp4`: 1080x1920, 30 fps, 2020 frames, 67.33 s, H.264 CRF 16 + AAC 256k, -14.5 LUFS, -1.8 dBFS peak.
+- Render: `bash scripts/render_parallel.sh MolassesShort out/molasses/final 2020 3 1` (3 browsers, ~38 min on 4 vCPU, swangle).
+- Audio: `python3 shorts/molasses/audio/score.py` -> mix.wav, stems, cues.md; mux `-map 0:v:0 -map 1:a:0`.
+- QA (`scripts/short_qa.py ... shorts/molasses/shots.json`): no black/white/frozen frames, no unplanned pops.
+- Fixed after the first QA: paint front stepped every 17 f (overlay 192 -> 1536 segments); f1813 glide -> cut.
