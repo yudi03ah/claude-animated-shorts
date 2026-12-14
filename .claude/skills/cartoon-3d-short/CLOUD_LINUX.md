@@ -33,3 +33,12 @@ BRIDGE_PROPS='{"post":{"ink":false}}' node scripts/bridge-stills.mjs out/ab/x_ 4
 npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333
 python3 scripts/short_qa.py final.mp4 out/<name>/qa shots.json
 ```
+
+## Reusable assets from later shorts
+- `remotion/scripts/phrase_stt.py`: word timings for a supplied narration (Whisper small, sherpa-onnx, offline; model
+  from the k2-fsa GitHub release `asr-models/sherpa-onnx-whisper-small.tar.bz2`). `voice_align.py`: timings when the text is known.
+- `remotion/scripts/render_parallel.sh <Comp> <outdir> <frames> 3 1`: one browser per job (~3x faster on 4 vCPU).
+- `remotion/shorts/lib/sound.py` + `dsp.py`: synthesized instruments and SFX shared by every score.
+- `src/videos/molasses/`: 1919 outfits (bowler, flat cap, fedora, sailor, fireman, nurse), props, flood heightfield.
+- `src/videos/okene/`: light presets storm/deep/dark, modular ship with cutaway (`buildShip`), riveted panel texture,
+  sea heightfield with underside, god rays, torch beams, marine snow, bubbles, dive helmet, hand cards.
