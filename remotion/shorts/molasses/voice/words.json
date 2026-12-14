@@ -1,0 +1,697 @@
+[
+{
+"word": "Bayangkan",
+"start": 0.28,
+"end": 0.805
+},
+{
+"word": "kamu",
+"start": 0.805,
+"end": 1.155
+},
+{
+"word": "sedang",
+"start": 1.155,
+"end": 1.505
+},
+{
+"word": "berjalan",
+"start": 1.505,
+"end": 2.03
+},
+{
+"word": "santai",
+"start": 2.03,
+"end": 2.38
+},
+{
+"word": "tiba-tiba",
+"start": 2.76,
+"end": 3.346
+},
+{
+"word": "gelombang",
+"start": 3.346,
+"end": 3.785
+},
+{
+"word": "sirup",
+"start": 3.785,
+"end": 4.078
+},
+{
+"word": "gula",
+"start": 4.078,
+"end": 4.371
+},
+{
+"word": "raksasa",
+"start": 4.371,
+"end": 4.811
+},
+{
+"word": "menerjang",
+"start": 4.811,
+"end": 5.25
+},
+{
+"word": "kotamu",
+"start": 5.25,
+"end": 5.89
+},
+{
+"word": "Aneh",
+"start": 6.19,
+"end": 6.67
+},
+{
+"word": "tapi",
+"start": 7.0,
+"end": 7.285
+},
+{
+"word": "ini",
+"start": 7.285,
+"end": 7.571
+},
+{
+"word": "benar-benar",
+"start": 7.571,
+"end": 8.142
+},
+{
+"word": "terjadi",
+"start": 8.142,
+"end": 8.57
+},
+{
+"word": "Pada",
+"start": 9.15,
+"end": 9.458
+},
+{
+"word": "tahun",
+"start": 9.458,
+"end": 9.766
+},
+{
+"word": "seribu",
+"start": 9.766,
+"end": 10.229
+},
+{
+"word": "sembilan",
+"start": 10.229,
+"end": 10.691
+},
+{
+"word": "ratus",
+"start": 10.691,
+"end": 10.999
+},
+{
+"word": "sembilan",
+"start": 10.999,
+"end": 11.462
+},
+{
+"word": "belas",
+"start": 11.462,
+"end": 11.77
+},
+{
+"word": "di",
+"start": 12.15,
+"end": 12.309
+},
+{
+"word": "Boston",
+"start": 12.309,
+"end": 12.626
+},
+{
+"word": "Amerika",
+"start": 12.626,
+"end": 13.26
+},
+{
+"word": "terdapat",
+"start": 13.58,
+"end": 14.091
+},
+{
+"word": "sebuah",
+"start": 14.091,
+"end": 14.432
+},
+{
+"word": "tangki",
+"start": 14.432,
+"end": 14.773
+},
+{
+"word": "raksasa",
+"start": 14.773,
+"end": 15.284
+},
+{
+"word": "berisi",
+"start": 15.284,
+"end": 15.795
+},
+{
+"word": "hampir",
+"start": 15.795,
+"end": 16.136
+},
+{
+"word": "sembilan",
+"start": 16.136,
+"end": 16.647
+},
+{
+"word": "juta",
+"start": 16.647,
+"end": 16.988
+},
+{
+"word": "liter",
+"start": 16.988,
+"end": 17.328
+},
+{
+"word": "tetes",
+"start": 17.328,
+"end": 17.669
+},
+{
+"word": "tebu",
+"start": 17.669,
+"end": 18.01
+},
+{
+"word": "Tangki",
+"start": 18.45,
+"end": 18.82
+},
+{
+"word": "itu",
+"start": 18.82,
+"end": 19.19
+},
+{
+"word": "sering",
+"start": 19.19,
+"end": 19.56
+},
+{
+"word": "bocor",
+"start": 19.56,
+"end": 19.93
+},
+{
+"word": "Namun",
+"start": 20.29,
+"end": 20.79
+},
+{
+"word": "bukannya",
+"start": 21.08,
+"end": 21.545
+},
+{
+"word": "memperbaikinya",
+"start": 21.545,
+"end": 22.32
+},
+{
+"word": "perusahaan",
+"start": 22.68,
+"end": 23.265
+},
+{
+"word": "justru",
+"start": 23.265,
+"end": 23.558
+},
+{
+"word": "mengecatnya",
+"start": 23.558,
+"end": 24.143
+},
+{
+"word": "dengan",
+"start": 24.143,
+"end": 24.436
+},
+{
+"word": "warna",
+"start": 24.436,
+"end": 24.728
+},
+{
+"word": "cokelat",
+"start": 24.728,
+"end": 25.547
+},
+{
+"word": "untuk",
+"start": 25.547,
+"end": 25.84
+},
+{
+"word": "menyamarkan",
+"start": 25.84,
+"end": 26.425
+},
+{
+"word": "kebocoran",
+"start": 26.425,
+"end": 27.01
+},
+{
+"word": "Hingga",
+"start": 27.51,
+"end": 27.812
+},
+{
+"word": "pada",
+"start": 27.812,
+"end": 28.113
+},
+{
+"word": "tanggal",
+"start": 28.113,
+"end": 28.415
+},
+{
+"word": "lima",
+"start": 28.415,
+"end": 28.716
+},
+{
+"word": "belas",
+"start": 28.716,
+"end": 29.018
+},
+{
+"word": "Januari",
+"start": 29.018,
+"end": 29.47
+},
+{
+"word": "tangki",
+"start": 29.76,
+"end": 30.082
+},
+{
+"word": "tersebut",
+"start": 30.082,
+"end": 30.565
+},
+{
+"word": "tiba-tiba",
+"start": 30.565,
+"end": 31.208
+},
+{
+"word": "pecah",
+"start": 31.208,
+"end": 31.53
+},
+{
+"word": "Gelombang",
+"start": 32.06,
+"end": 32.528
+},
+{
+"word": "cairan",
+"start": 32.528,
+"end": 32.841
+},
+{
+"word": "kental",
+"start": 32.841,
+"end": 33.153
+},
+{
+"word": "meluncur",
+"start": 33.153,
+"end": 33.621
+},
+{
+"word": "dengan",
+"start": 33.621,
+"end": 33.934
+},
+{
+"word": "kecepatan",
+"start": 33.934,
+"end": 34.558
+},
+{
+"word": "sekitar",
+"start": 34.558,
+"end": 35.026
+},
+{
+"word": "lima",
+"start": 35.026,
+"end": 35.339
+},
+{
+"word": "puluh",
+"start": 35.339,
+"end": 35.651
+},
+{
+"word": "enam",
+"start": 35.651,
+"end": 35.963
+},
+{
+"word": "kilometer",
+"start": 35.963,
+"end": 36.588
+},
+{
+"word": "per",
+"start": 36.588,
+"end": 36.744
+},
+{
+"word": "jam",
+"start": 36.744,
+"end": 36.9
+},
+{
+"word": "menghancurkan",
+"start": 37.12,
+"end": 37.963
+},
+{
+"word": "bangunan",
+"start": 37.963,
+"end": 38.595
+},
+{
+"word": "dan",
+"start": 38.595,
+"end": 38.806
+},
+{
+"word": "menjebak",
+"start": 38.806,
+"end": 39.438
+},
+{
+"word": "warga",
+"start": 39.438,
+"end": 39.86
+},
+{
+"word": "Saat",
+"start": 40.35,
+"end": 40.572
+},
+{
+"word": "suhu",
+"start": 40.572,
+"end": 41.016
+},
+{
+"word": "turun",
+"start": 41.016,
+"end": 41.46
+},
+{
+"word": "cairan",
+"start": 41.64,
+"end": 41.992
+},
+{
+"word": "menjadi",
+"start": 41.992,
+"end": 42.52
+},
+{
+"word": "semakin",
+"start": 42.52,
+"end": 43.048
+},
+{
+"word": "kental",
+"start": 43.048,
+"end": 43.4
+},
+{
+"word": "sehingga",
+"start": 43.68,
+"end": 44.143
+},
+{
+"word": "orang",
+"start": 44.143,
+"end": 44.452
+},
+{
+"word": "yang",
+"start": 44.452,
+"end": 44.607
+},
+{
+"word": "terjebak",
+"start": 44.607,
+"end": 45.07
+},
+{
+"word": "semakin",
+"start": 45.07,
+"end": 45.534
+},
+{
+"word": "sulit",
+"start": 45.534,
+"end": 45.843
+},
+{
+"word": "membebaskan",
+"start": 45.843,
+"end": 46.461
+},
+{
+"word": "diri",
+"start": 46.461,
+"end": 46.77
+},
+{
+"word": "Tragedi",
+"start": 47.18,
+"end": 47.704
+},
+{
+"word": "ini",
+"start": 47.704,
+"end": 48.054
+},
+{
+"word": "menewaskan",
+"start": 48.054,
+"end": 48.753
+},
+{
+"word": "dua",
+"start": 48.753,
+"end": 48.928
+},
+{
+"word": "puluh",
+"start": 48.928,
+"end": 49.278
+},
+{
+"word": "satu",
+"start": 49.278,
+"end": 49.628
+},
+{
+"word": "orang",
+"start": 49.628,
+"end": 50.217
+},
+{
+"word": "dan",
+"start": 50.217,
+"end": 50.392
+},
+{
+"word": "melukai",
+"start": 50.392,
+"end": 50.916
+},
+{
+"word": "seratus",
+"start": 50.916,
+"end": 51.441
+},
+{
+"word": "lima",
+"start": 51.441,
+"end": 51.791
+},
+{
+"word": "puluh",
+"start": 51.791,
+"end": 52.14
+},
+{
+"word": "lainnya",
+"start": 52.14,
+"end": 52.49
+},
+{
+"word": "Penyelidikan",
+"start": 53.12,
+"end": 53.848
+},
+{
+"word": "membuktikan",
+"start": 53.848,
+"end": 54.431
+},
+{
+"word": "bahwa",
+"start": 54.431,
+"end": 54.722
+},
+{
+"word": "konstruksi",
+"start": 54.722,
+"end": 55.159
+},
+{
+"word": "tangki",
+"start": 55.159,
+"end": 55.45
+},
+{
+"word": "tersebut",
+"start": 55.45,
+"end": 55.887
+},
+{
+"word": "tidak",
+"start": 55.887,
+"end": 56.438
+},
+{
+"word": "cukup",
+"start": 56.438,
+"end": 56.729
+},
+{
+"word": "kuat",
+"start": 56.729,
+"end": 56.875
+},
+{
+"word": "untuk",
+"start": 56.875,
+"end": 57.166
+},
+{
+"word": "menahan",
+"start": 57.166,
+"end": 57.603
+},
+{
+"word": "isinya",
+"start": 57.603,
+"end": 58.04
+},
+{
+"word": "Sejak",
+"start": 58.67,
+"end": 58.989
+},
+{
+"word": "tragedi",
+"start": 58.989,
+"end": 59.468
+},
+{
+"word": "itu",
+"start": 59.468,
+"end": 59.787
+},
+{
+"word": "pengawasan",
+"start": 59.787,
+"end": 60.425
+},
+{
+"word": "konstruksi",
+"start": 60.425,
+"end": 60.903
+},
+{
+"word": "menjadi",
+"start": 60.903,
+"end": 61.382
+},
+{
+"word": "lebih",
+"start": 61.382,
+"end": 61.701
+},
+{
+"word": "ketat",
+"start": 61.701,
+"end": 62.02
+},
+{
+"word": "Ternyata",
+"start": 62.42,
+"end": 62.892
+},
+{
+"word": "sesuatu",
+"start": 62.892,
+"end": 63.364
+},
+{
+"word": "yang",
+"start": 63.364,
+"end": 63.521
+},
+{
+"word": "manis",
+"start": 63.521,
+"end": 63.835
+},
+{
+"word": "pun",
+"start": 63.835,
+"end": 63.993
+},
+{
+"word": "bisa",
+"start": 63.993,
+"end": 64.307
+},
+{
+"word": "menjadi",
+"start": 64.307,
+"end": 64.779
+},
+{
+"word": "bencana",
+"start": 64.779,
+"end": 65.251
+},
+{
+"word": "mematikan",
+"start": 65.251,
+"end": 65.88
+}
+]
