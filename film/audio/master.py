@@ -8,7 +8,7 @@ import gc
 import numpy as np
 from scipy import signal, ndimage
 from common import SR, N, DUR, ns, dbg, make_ir, write_wav, integrated, true_peak, load_voice, load_stem, speech_spans, OUT
-from dsp import kfilt
+from dsp import kfilt, hp, shelf
 
 TARGET = -16.0
 CEIL = -1.2
@@ -133,6 +133,9 @@ def main():
     sfx = load_stem("sfx")
     sfx += reverb(sfx, 1.4, 13, 0.12)
     beds = {"music": music, "amb": load_stem("amb"), "sfx": sfx}
+    # tame the sub: the drones and booms sit below the K-weighting's reach and would eat the headroom
+    for k, (f_hp, f_sh, g_sh) in {"music": (32, 90, -7.0), "amb": (40, 90, -4.0), "sfx": (28, 70, -2.0)}.items():
+        beds[k] = shelf(hp(beds[k].astype(np.float64), f_hp, 2), f_sh, g_sh, "low").astype(np.float32)
     for k in ("music", "amb"):
         beds[k], med = leveler(beds[k])
         log(f"{k}: leveled around {med:.1f} LUFS short-term")
