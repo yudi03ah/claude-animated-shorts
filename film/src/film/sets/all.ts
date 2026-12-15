@@ -1,0 +1,10 @@
+import "./blank";
+import "./city";
+import "./hall";
+import "./museumext";
+import "./lab";
+import "./oldtown";
+import "./house";
+import "./tower";
+import "./tunnel";
+import "./space";

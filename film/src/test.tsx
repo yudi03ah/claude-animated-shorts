@@ -1,0 +1,56 @@
+// Look-test composition: one shot per set while the sets are being built (not part of the film)
+import React from "react";
+import { Composition, registerRoot } from "remotion";
+import { makeFilm } from "./film/Film";
+import { keys, Shot, walkPath } from "./film/core";
+import { ARM } from "./film/toon";
+const T: Shot[] = [
+  { id: 901, t0: 0, t1: 4, set: "city", light: "storm", note: "city night", rain: 0.9, flashes: [2.0],
+    cam: keys([[0, { pos: [-30, 2.2, 22], look: [10, 6, -6], fov: 50 }]], 0.03), st: { drive: (t) => t * 1.5, busX: (t) => -20 + t * 6, signal: 2 },
+    cast: (t) => [0, 1, 2, 3, 4, 5].map((i) => { const w = walkPath([[-40 + i * 9, 10.5], [40, 10.5]], 0, 1.3, t); return { who: "npc" + i, x: w.x, y: 0.18, z: w.z + (i % 2) * 1.2, heading: w.heading, mode: "walk" as const, phase: w.phase, expr: "neutral" as const, id: i }; }),
+    dof: () => ({ c: 0 }) },
+  { id: 902, t0: 4, t1: 8, set: "city", light: "day", note: "city day aerial", cam: keys([[4, { pos: [-90, 70, 120], look: [10, 0, 0], fov: 45 }]], 0.02), st: { drive: (t) => t, busX: 30 } },
+  { id: 903, t0: 8, t1: 12, set: "city", light: "mini", note: "inside box", cam: keys([[8, { pos: [4, 1.6, 12], look: [0, 2.0, 0], fov: 42 }]], 0.03), st: { drive: 0, busX: 2 },
+    cast: () => [{ who: "lila", x: -1.5, y: 0.18, z: 9.4, expr: "fear", arms: [null, ARM.phone(1)] }, { who: "rian", x: 1.2, y: 0.18, z: 9.0, expr: "determined" }], dof: () => ({ c: 12, focus: [0, 1.6, 9.2] }) },
+  { id: 904, t0: 12, t1: 16, set: "hall", light: "museum", note: "hall wide", flashes: [13.5], st: { drive: (t) => t, busX: 10, countdown: 2700 },
+    cam: keys([[12, { pos: [-9, 3.2, 11], look: [1, 1.4, -1], fov: 46 }]], 0.03),
+    cast: () => [{ who: "rian", x: -2, y: 0, z: 4.2, expr: "curious", heading: Math.PI }, { who: "darto", x: -8, y: 0, z: 8.8, expr: "stern" }], dof: () => ({ c: 6 }) },
+  { id: 905, t0: 16, t1: 20, set: "hall", light: "museum", note: "into the case", st: { drive: (t) => t * 2, busX: (t) => -40 + t * 4, signal: 2 },
+    cam: keys([[16, { pos: [1.2, 2.25, 2.9], look: [0.2, 1.0, 0.3], fov: 36 }]], 0.03), dof: () => ({ c: 14, focus: [0.2, 1.0, 0.3] }) },
+  { id: 906, t0: 20, t1: 24, set: "mini", light: "mini", note: "inside looking up", st: { drive: 0, busX: 4 },
+    cam: keys([[20, { pos: [6, 1.6, 14], look: [-10, 60, 80], fov: 55 }]], 0.02),
+    cast: () => [{ who: "darto", space: "hall", x: 0.3, y: 0, z: 2.5, expr: "worried", scale: 1 }, { who: "rian", x: 3, y: 0.18, z: 11, expr: "awe", heading: Math.PI }] },
+  { id: 907, t0: 24, t1: 28, set: "museumExt", light: "storm", note: "museum ext", rain: 1, flashes: [25.2],
+    cam: keys([[24, { pos: [14, 4, 52], look: [0, 7, 0], fov: 46 }]], 0.03) },
+  { id: 908, t0: 28, t1: 32, set: "museumExt", light: "storm", note: "empty", rain: 1, flashes: [29.4], st: { empty: 1 },
+    cam: keys([[28, { pos: [40, 9, 110], look: [0, 6, 0], fov: 40 }]], 0.02) },
+  { id: 909, t0: 32, t1: 36, set: "lab", light: "lab", note: "lab", st: { panel: 1, countdown: 2700, core: 0.6 },
+    cam: keys([[32, { pos: [-4.5, 1.8, 4.5], look: [0.5, 2.0, -4.5], fov: 50 }]], 0.03),
+    cast: () => [{ who: "darto", x: -1.8, y: 0, z: 0.5, expr: "worried", heading: Math.PI }, { who: "rian", x: 1.2, y: 0, z: 0.2, expr: "shock", heading: Math.PI }], dof: () => ({ c: 5 }) },
+  { id: 910, t0: 36, t1: 38, set: "mini", light: "mini", note: "dbg road", st: { busX: 30, dbgNoHall: 1 },
+    cam: keys([[36, { pos: [12, 0.7, -12.5], look: [-60, 20, 30], fov: 50 }]], 0) },
+  { id: 911, t0: 38, t1: 40, set: "mini", light: "mini", note: "dbg road", st: { busX: 30 }, rain: 1,
+    cam: keys([[38, { pos: [12, 0.7, -12.5], look: [-60, 20, 30], fov: 50 }]], 0) },
+  { id: 912, t0: 40, t1: 42, set: "oldtown", light: "nostalgia", note: "old street", st: {},
+    cam: keys([[40, { pos: [-30, 1.7, -2], look: [10, 2.5, 4], fov: 46 }]], 0),
+    cast: (t) => [{ who: "rian", x: -24, y: 0, z: -1, heading: Math.PI / 2, mode: "walk", phase: (t * 0.9) % 1, expr: "curious" }, { who: "lila", x: -24.8, y: 0, z: 0.4, heading: Math.PI / 2, mode: "walk", phase: (t * 1.1) % 1, expr: "worried" }] },
+  { id: 913, t0: 42, t1: 44, set: "oldtown", light: "nostalgia", note: "playground", st: {},
+    cam: keys([[42, { pos: [16, 1.5, -6], look: [24, 1.4, -18], fov: 44 }]], 0),
+    cast: () => [{ who: "bima", x: 22.6, y: 0.45, z: -25.0, mode: "sit", expr: "sad", arms: [null, { x: 0.15, y: 0.4, front: true, prop: "toycar" }] }] },
+  { id: 914, t0: 44, t1: 46, set: "house", light: "warm", note: "house", st: { tally: 64 },
+    cam: keys([[44, { pos: [2.8, 1.6, 2.8], look: [-1, 1.2, -1], fov: 50 }]], 0),
+    cast: () => [{ who: "bima", x: 0.8, y: 0, z: 1.25, expr: "warm", arms: [ARM.hold(-1, "plate"), null] }, { who: "lila", x: -1.4, y: 0, z: 1.6, expr: "sad" }] },
+  { id: 915, t0: 46, t1: 48, set: "tower", light: "tower", note: "tower", st: { lever: 0.2, linked: 1, alarm: 1 },
+    cam: keys([[46, { pos: [3.5, 1.4, 3.8], look: [-0.5, 6, -4], fov: 58 }]], 0),
+    cast: () => [{ who: "rian", x: 0.2, y: 0, z: -3.3, expr: "determined", heading: Math.PI, arms: [ARM.pull(-1, 0.3), ARM.pull(1, 0.3)] }, { who: "bima", x: 2.2, y: 0, z: -1.5, expr: "worried" }] },
+  { id: 916, t0: 48, t1: 50, set: "mini", light: "museum", note: "dbg S24 nohall", st: { drive: 2.4, signal: 2, busX: -120, fogK: 8, dbgNoHall: 1 },
+    cam: keys([[48, { pos: [-4.6, 4.6, -5.8], look: [-5.6, 4.4, -10.3], fov: 30 }]], 0) },
+  { id: 917, t0: 50, t1: 52, set: "mini", light: "museum", note: "dbg S24 hall", st: { drive: 2.4, signal: 2, busX: -120, fogK: 8 },
+    cam: keys([[50, { pos: [-4.6, 4.6, -5.8], look: [-5.6, 4.4, -10.3], fov: 30 }]], 0) },
+  { id: 24, t0: 52, t1: 54, set: "mini", light: "museum", note: "dbg S24 id24", st: { drive: 2.4, signal: 2, busX: -120, fogK: 8 },
+    cam: keys([[52, { pos: [-4.6, 4.6, -5.8], look: [-5.6, 4.4, -10.3], fov: 30 }]], 0) },
+  { id: 919, t0: 63.5, t1: 64.5, set: "mini", light: "museum", note: "dbg S24 time", st: { drive: 2.4, signal: 2, busX: -120, fogK: 8 },
+    cam: keys([[63.5, { pos: [-4.6, 4.6, -5.8], look: [-5.6, 4.4, -10.3], fov: 30 }]], 0) },
+];
+const Test = makeFilm(T);
+registerRoot(() => <Composition id="Test" component={Test} durationInFrames={2000} fps={30} width={1920} height={1080} />);
