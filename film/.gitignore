@@ -3,3 +3,4 @@ out/
 *.part.mp4
 audio/_cache/
 audio/out/
+__pycache__/

@@ -4,6 +4,7 @@ import { Composition, registerRoot } from "remotion";
 import { makeFilm } from "./film/Film";
 import { keys, Shot, walkPath } from "./film/core";
 import { ARM } from "./film/toon";
+import { giantEye } from "./film/shots/lib";
 const T: Shot[] = [
   { id: 901, t0: 0, t1: 4, set: "city", light: "storm", note: "city night", rain: 0.9, flashes: [2.0],
     cam: keys([[0, { pos: [-30, 2.2, 22], look: [10, 6, -6], fov: 50 }]], 0.03), st: { drive: (t) => t * 1.5, busX: (t) => -20 + t * 6, signal: 2 },
@@ -51,6 +52,12 @@ const T: Shot[] = [
     cam: keys([[52, { pos: [-4.6, 4.6, -5.8], look: [-5.6, 4.4, -10.3], fov: 30 }]], 0) },
   { id: 919, t0: 63.5, t1: 64.5, set: "mini", light: "museum", note: "dbg S24 time", st: { drive: 2.4, signal: 2, busX: -120, fogK: 8 },
     cam: keys([[63.5, { pos: [-4.6, 4.6, -5.8], look: [-5.6, 4.4, -10.3], fov: 30 }]], 0) },
+  { id: 950, t0: 66, t1: 68, set: "mini", light: "mini", note: "thumbnail: the eye over the city, Lila below", flashes: [],
+    st: { drive: 6, busX: 4, signal: 2, busOn: 1 }, cull: false,
+    cam: keys([[66, { pos: [13.02, 0.8, -10.78], look: [-58.98, 22, 31.72], fov: 50 }]], 0),
+    fx: () => [giantEye(-120, 70, 70, 80, 1.0, -0.55)],
+    cast: () => [{ who: "lila", x: 11.37, y: 0.18, z: -8.03, expr: "fear", arms: [null, ARM.phone(1)], view: "front", look: 1 }],
+    dof: () => ({ c: 10, focus: [11.37, 1.0, -8.03] }) },
 ];
 const Test = makeFilm(T);
 registerRoot(() => <Composition id="Test" component={Test} durationInFrames={2000} fps={30} width={1920} height={1080} />);
