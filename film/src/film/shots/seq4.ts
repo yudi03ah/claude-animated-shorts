@@ -33,10 +33,10 @@ export const SEQ4: Shot[] = [
     cam: K([297.1, [22.9, 1.05, -22.8], [22.6, 1.0, -25.1], 32], [298.6, [22.85, 1.05, -23.0], [22.6, 1.0, -25.1], 30]),
     cast: (t) => [A("bima", 22.6, -25.1, { y: 0.06, mode: "sit", expr: ex(t, [297.1, "sad"], [297.5, "curious"]), talk: talk(t, [297.1, 298.28]), facing: 0 })], dof: dof(12, [22.6, 1.0, -25.1]) }),
   S(104, 298.6, 302.1, "oldtown", "nostalgia", "His name is Bima. About ten years old", {
-    cam: K([298.6, [25.5, 1.3, -21.0], [22.8, 0.9, -25], 40], [302.1, [25.0, 1.3, -21.6], [22.8, 0.9, -25], 36]),
-    cast: () => [A("bima", 22.6, -25.1, { y: 0.06, mode: "sit", expr: "warm", facing: 1 }), A("lila", 24.0, -23.0, { expr: "curious", heading: -2.4 }), A("rian", 25.3, -22.8, { expr: "curious", heading: -2.6, view: "back" })], dof: dof(7, [22.8, 1.0, -25]) }),
+    cam: K([298.6, [20.6, 1.2, -22.2], [22.8, 0.9, -25], 42], [302.1, [20.9, 1.2, -22.5], [22.8, 0.9, -25], 38]),
+    cast: () => [A("bima", 22.6, -25.1, { y: 0.06, mode: "sit", expr: "warm", facing: -1 }), A("lila", 24.7, -22.7, { expr: "curious", heading: -2.2 }), A("rian", 25.8, -23.7, { expr: "curious", heading: -2.0 })], dof: dof(7, [22.8, 1.0, -25]) }),
   S(105, 302.1, 305.2, "oldtown", "nostalgia", "Lila crouches to him and asks how long he has been here", {
-    cam: K([302.1, [21.4, 0.95, -22.4], [23.6, 0.9, -24.2], 36], [305.2, [21.6, 0.95, -22.6], [23.6, 0.9, -24.2], 32]),
+    cam: K([302.1, [25.4, 1.0, -26.8], [23.1, 0.82, -24.6], 40], [305.2, [25.2, 1.0, -26.6], [23.1, 0.82, -24.6], 36]),
     cast: (t) => [A("lila", 23.6, -24.0, { mode: "crouch", expr: "worried", talk: talk(t, [302.2, 304.6]), heading: -2.2 }), A("bima", 22.6, -25.1, { y: 0.06, mode: "sit", expr: "curious" })], dof: dof(9, [23.6, 0.8, -24.1]) }),
   S(106, 305.2, 308.6, "oldtown", "nostalgia", "Bima only says his father hasn't come to pick him up yet", {
     cam: K([305.2, [23.4, 0.95, -23.4], [22.6, 0.95, -25.1], 32], [308.6, [23.3, 0.95, -23.6], [22.6, 0.95, -25.1], 28]),
@@ -51,8 +51,8 @@ export const SEQ4: Shot[] = [
     cam: (t) => { const k = smooth((t - 312.0) / 4.0), d = 4.2 - 2.6 * k, fov = 2 * Math.atan(Math.tan((20 * Math.PI) / 180) * 4.2 / d) * 180 / Math.PI; return { pos: [25.3 - 0.4, 1.5, -22.6 - d] as [number, number, number], look: [25.3, 1.5, -22.6], fov, roll: 0 }; },
     cast: () => [A("rian", 25.3, -22.6, { expr: "shock", facing: 0 })], dof: dof(10, [25.3, 1.5, -22.6]) }),
   S(110, 316.1, 318.9, "oldtown", "nostalgia", "Strange: he hasn't aged a single day", {
-    cam: K([316.1, [22.75, 0.98, -23.9], [22.6, 0.98, -25.1], 28], [318.9, [22.7, 0.98, -24.1], [22.6, 0.98, -25.1], 24]),
-    cast: () => [A("bima", 22.6, -25.1, { y: 0.06, mode: "sit", expr: "neutral", facing: 0 })], dof: dof(12, [22.6, 0.98, -25.1]) }),
+    cam: K([316.1, [22.8, 0.85, -23.5], [22.6, 0.78, -25.1], 30], [318.9, [22.75, 0.85, -23.7], [22.6, 0.78, -25.1], 26]),
+    cast: () => [A("bima", 22.6, -25.1, { y: 0.06, mode: "sit", expr: "neutral", facing: 0 })], dof: dof(12, [22.6, 0.78, -25.1]) }),
   S(111, 318.9, 322.7, "oldtown", "sepia", "When the machine is off, time here freezes: the swing stops mid-air, birds hang in the sky", {
     cam: K([318.9, [16, 1.6, -9], [24, 2.6, -18], 44], [322.7, [16.4, 1.6, -9.4], [24, 2.6, -18], 42]), st: { swing: 0.42 },
     cast: () => [A("bima", 22.6, -25.1, { y: 0.06, mode: "sit", expr: "neutral", blink: 0 }), A("lila", 24.0, -23.0, { expr: "worried", blink: 0, heading: -2.4 }), A("rian", 25.3, -22.6, { expr: "shock", blink: 0, heading: -2.6 })],
@@ -68,7 +68,7 @@ export const SEQ4: Shot[] = [
   S(114, 328.7, 331.8, "house", "warm", "Inside, the wall is covered in dozens of little chalk marks (slow pan)", {
     cam: K([328.7, [-1.4, 1.75, -2.4], [-3.95, 1.75, -2.4], 46], [331.8, [-1.4, 1.75, 1.4], [-3.95, 1.75, 1.6], 46]), st: { tally: 88 }, xf: 10 }),
   S(115, 331.8, 335.6, "house", "warm", "Bima adds one more mark, then looks at the window", {
-    cam: K([331.8, [-1.6, 1.4, 1.2], [-3.7, 1.25, 1.6], 38], [335.6, [-1.5, 1.4, 1.0], [-3.6, 1.25, 1.4], 34]), st: { tally: (t) => (t < 333.0 ? 88 : 89) },
+    cam: K([331.8, [-3.0, 1.3, 3.3], [-3.5, 1.15, 1.6], 40], [335.6, [-2.9, 1.3, 3.1], [-3.5, 1.15, 1.6], 36]), st: { tally: (t) => (t < 333.0 ? 88 : 89) },
     cast: (t) => [A("bima", -3.35, 1.7, { expr: ex(t, [331.8, "neutral"], [333.4, "sad"]), arms: [null, t < 333.2 ? { x: 0.45, y: 0.1, front: true, prop: "chalk" } : ARM.hold(1, "chalk")], look: t > 333.6 ? -1 : 0, heading: -1.3 })], dof: dof(10, [-3.35, 1.25, 1.7]) }),
   S(116, 335.6, 338.3, "house", "warm", "On the table: three dinner plates", {
     cam: K([335.6, [0.8, 2.6, 1.6], [0.8, 0.8, 0.25], 40], [338.3, [0.8, 2.1, 1.1], [0.8, 0.8, 0.25], 38]), st: { tally: 89 }, dof: dof(8, [0.8, 0.82, 0.25]) }),
@@ -77,8 +77,8 @@ export const SEQ4: Shot[] = [
     cast: () => [A("bima", 1.9, -0.6, { expr: "warm", arms: [ARM.reach(-1, 0.7, 0.4), null], heading: -1.7 })],
     dof: dofK([338.3, 10, [0.35, 0.83, 0.55]], [339.9, 10, [0.35, 0.83, 0.55]], [340.4, 10, [1.25, 0.83, 0.55]], [341.5, 10, [1.25, 0.83, 0.55]], [342.0, 10, [0.8, 0.83, -0.2]]) }),
   S(118, 343.0, 345.6, "house", "warm", "'If they come, we can eat together'", {
-    cam: K([343.0, [1.0, 1.1, -1.9], [1.9, 1.0, -0.55], 32], [345.6, [1.05, 1.1, -1.8], [1.9, 1.0, -0.55], 28]), st: { tally: 89 },
-    cast: (t) => [A("bima", 1.9, -0.55, { expr: "warm", talk: talk(t, [343.06, 345.51]), facing: -1 })], dof: dof(12, [1.9, 1.0, -0.55]) }),
+    cam: K([343.0, [3.0, 1.05, 0.4], [1.9, 0.95, -0.55], 34], [345.6, [2.9, 1.05, 0.3], [1.9, 0.95, -0.55], 30]), st: { tally: 89 },
+    cast: (t) => [A("bima", 1.9, -0.55, { expr: "warm", talk: talk(t, [343.06, 345.51]), facing: 1 })], dof: dof(12, [1.9, 0.95, -0.55]) }),
   S(119, 345.6, 348.5, "house", "warm", "Lila goes quiet", {
     cam: K([345.6, [-0.4, 1.05, 0.2], [-1.4, 1.0, 1.6], 30], [348.5, [-0.45, 1.05, 0.3], [-1.4, 1.0, 1.6], 26]), st: { tally: 89 },
     cast: () => [A("lila", -1.4, 1.6, { expr: "sad", facing: 1, headTilt: 4 })], dof: dof(12, [-1.4, 1.0, 1.6]) }),

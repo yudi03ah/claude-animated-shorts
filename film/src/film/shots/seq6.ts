@@ -34,7 +34,7 @@ export const SEQ6: Shot[] = [
     cam: K([462.1, [1.8, 1.4, -1.6], [0, 1.6, -4.0], 40], [465.0, [1.6, 1.4, -1.8], [0, 1.6, -4.0], 36]), st: { lever: (t) => smooth((t - 462.3) / 0.7) },
     cast: (t) => [A("rian", 0.1, -3.15, { expr: "determined", heading: Math.PI, tilt: 8, arms: [ARM.pull(-1, 0.95), ARM.pull(1, 0.95)], view: "side", headTilt: 2 * Math.sin(t * 20) })] }),
   S(155, 465.0, 467.7, "mini", "mini", "The gate reopens; people pour through", {
-    cam: K([465.0, [150, 3, -12], [166, 8, 0], 46], [467.7, [152, 3, -11], [166, 8, 0], 44]), st: { ...GT, gate: (t) => smooth((t - 465.1) / 0.6) }, cull: false, cast: (t) => rush(t, 26) }),
+    cam: K([465.0, [136, 4.5, -20], [164, 6, 0], 46], [467.7, [138, 4.5, -19], [164, 6, 0], 44]), st: { ...GT, gate: (t) => smooth((t - 465.1) / 0.6) }, cull: false, cast: (t) => rush(t, 26) }),
   S(156, 467.7, 469.5, "tower", "tower", "Bima looks at Rian", {
     cam: K([467.7, [2.8, 1.1, -0.4], [2.0, 1.0, -1.6], 32], [469.5, [2.75, 1.1, -0.45], [2.0, 1.0, -1.6], 30]), st: { lever: 1 },
     cast: () => [A("bima", 2.0, -1.6, { expr: "sad", look: -1, facing: -1 })], dof: dof(12, [2.0, 1.0, -1.6]) }),
@@ -64,8 +64,8 @@ export const SEQ6: Shot[] = [
   S(165, 497.5, 501.9, "hall", "museum", "Outside the miniature, cracks race across the glass", {
     cam: K([497.5, [0.5, 1.7, 3.4], [0.3, 1.8, 2.0], 34], [501.9, [0.4, 1.75, 3.0], [0.3, 1.8, 2.0], 30]), st: { crack: (t) => smooth((t - 497.8) / 3.6), countdown: COUNT, caseGlow: 0.6 }, flashes: [499.0], dof: dof(6, [0.3, 1.8, 2.0]) }),
   S(166, 501.9, 507.5, "hall", "alarm", "Pak Darto keeps the controller held although the panel spits sparks", {
-    cam: withShake(K([501.9, [5.2, 1.3, 2.0], [3.7, 0.8, 0.3], 40], [507.5, [5.0, 1.3, 1.7], [3.7, 0.8, 0.3], 36]), (t) => 0.3 + kick([503.1, 505.4], 1.5)(t)), st: { crack: 1, countdown: COUNT, alarm: 1, handle: 1, key: 1, caseGlow: 0.6 },
-    cast: (t) => [A("darto", 3.95, 0.9, { expr: ex(t, [501.9, "determined"], [503.2, "pained"], [504.4, "determined"]), arms: [ARM.reach(-1, 0.5, 0.7), ARM.reach(1, 0.5, 0.75)], heading: -Math.PI / 2, view: "side", tilt: 6 })],
+    cam: withShake(K([501.9, [5.6, 1.4, -1.6], [4.0, 1.3, 0.8], 42], [507.5, [5.4, 1.4, -1.3], [4.0, 1.3, 0.8], 38]), (t) => 0.3 + kick([503.1, 505.4], 1.5)(t)), st: { crack: 1, countdown: COUNT, alarm: 1, handle: 1, key: 1, caseGlow: 0.6 },
+    cast: (t) => [A("darto", 3.95, 0.9, { expr: ex(t, [501.9, "determined"], [503.2, "pained"], [504.4, "determined"]), arms: [ARM.reach(-1, 0.5, 0.7), ARM.reach(1, 0.5, 0.75)], heading: -Math.PI / 2, tilt: 6, facing: -1 })],
     fx: (t) => [...sparks(t, 502, 3.45, 0.7, 0.2, 0.5, 3), ...sparks(t, 503.4, 3.45, 0.35, -0.6, 0.4, 2)] }),
   S(167, 507.5, 509.9, "hall", "alarm", "Two minutes left", {
     cam: K([507.5, [3.95, 0.74, 0.0], [3.43, 0.72, 0.0], 30], [509.9, [3.85, 0.73, 0.0], [3.43, 0.72, 0.0], 26]), st: { crack: 1, countdown: COUNT, alarm: 1 }, dof: dof(8, [3.43, 0.72, 0.0]) }),

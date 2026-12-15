@@ -24,7 +24,7 @@ export const SEQ7: Shot[] = [
     cam: K([524.4, [-40, 30, 40], [10, 0, 0], 44], [529.2, [-36, 26, 36], [14, 0, 0], 44]), st: { gateOn: 1 }, cull: false,
     fx: (t) => rise(t, 20, 160, 0, 40, 0) }),
   S(175, 529.2, 533.6, "mini", "mini", "Bima tries to step through the gate", {
-    cam: K([529.2, [154, 1.4, -6], [164, 2.5, 0], 40], [533.6, [155, 1.4, -5.5], [164, 2.5, 0], 36]), st: { ...GT, gate: 1, vanish: 900 }, cull: false,
+    cam: K([529.2, [150, 2.2, -9], [161, 2.2, 0.4], 44], [533.6, [151, 2.2, -8.6], [161, 2.2, 0.4], 40]), st: { ...GT, gate: 1, vanish: 900 }, cull: false,
     cast: (t) => [A("bima", 158.5 + 2.6 * clamp01((t - 529.3) / 3.6), 0.4, { y: 0.18, mode: "walk", phase: (t * 1.3) % 1, heading: Math.PI / 2, expr: "worried", view: "back", arms: [null, ARM.hold(1, "toycar")] }),
       A("rian", 155.5, -1.2, { y: 0.18, expr: "worried", heading: 1.4, view: "back" }), A("lila", 155.0, 1.4, { y: 0.18, expr: "worried", heading: 1.6, view: "back" })] }),
   S(176, 533.6, 535.7, "mini", "mini", "The light pushes him back", {
@@ -42,8 +42,8 @@ export const SEQ7: Shot[] = [
     cast: (t) => [A("bima", 157.9, -0.2, { y: 0.18, expr: ex(t, [546.4, "sad"], [548.6, "warm"]), headTilt: t < 548 ? 8 : 0, arms: [null, t < 548.4 ? ARM.hold(1, "toycar") : ARM.give(1, "toycar")], heading: -2.4 }),
       A("rian", 156.4, -1.2, { y: 0.18, mode: "kneel", expr: "sad", heading: 1.0, arms: [null, t > 549.2 ? ARM.hold(1, "toycar") : ARM.reach(1, 0.7, 0.2)] })], dof: dof(9, [157.2, 1.0, -0.6]) }),
   S(180, 551.2, 554.9, "mini", "mini", "'Please tell my brother I still remember him'", {
-    cam: K([551.2, [157.2, 1.05, -1.2], [157.9, 1.0, -0.2], 28], [554.9, [157.25, 1.05, -1.3], [157.9, 1.0, -0.2], 26]), st: { ...GT, gate: 1, vanish: 900 }, cull: false,
-    cast: (t) => [A("bima", 157.9, -0.2, { y: 0.18, expr: "warm", talk: talk(t, [551.25, 554.31]), facing: -1 })], dof: dof(13, [157.9, 1.0, -0.2]) }),
+    cam: K([551.2, [156.9, 1.22, -1.7], [157.9, 1.16, -0.2], 32], [554.9, [156.95, 1.22, -1.75], [157.9, 1.16, -0.2], 28]), st: { ...GT, gate: 1, vanish: 900 }, cull: false,
+    cast: (t) => [A("bima", 157.9, -0.2, { y: 0.18, expr: "warm", talk: talk(t, [551.25, 554.31]), facing: -1 })], dof: dof(13, [157.9, 1.16, -0.2]) }),
   S(181, 554.9, 557.8, "mini", "mini", "Rian stares at the operator key in his hand", {
     cam: K([554.9, [156.0, 1.25, -1.6], [156.4, 0.95, -1.2], 28], [557.8, [156.05, 1.22, -1.55], [156.4, 0.95, -1.2], 24]), st: { ...GT, gate: 1, vanish: 900 }, cull: false,
     cast: () => [A("rian", 156.4, -1.2, { y: 0.18, mode: "kneel", expr: "curious", heading: 1.0, arms: [ARM.hold(-1, "key"), ARM.hold(1, "toycar")] })],

@@ -47,7 +47,7 @@ export const SEQ5: Shot[] = [
     cam: K([395.5, [2.15, 0.85, -0.35], [2.0, 0.85, -0.9], 26], [398.9, [2.12, 0.86, -0.45], [2.0, 0.86, -0.9], 22]), st: { tally: 89 },
     cast: (t) => [A("bima", 2.0, -0.9, { expr: "smile_closed", arms: [ARM.hold(-1), ARM.hold(1, "toycar")], talk: talk(t, [395.6, 398.6]) })], dof: dof(14, [2.0, 0.86, -0.9]) }),
   S(133, 398.9, 402.2, "hall", "museum", "Outside the case, Pak Darto slides down to the floor", {
-    cam: K([398.9, [6.4, 1.2, 4.6], [3.6, 0.9, 2.9], 40], [402.2, [6.0, 1.0, 4.2], [3.6, 0.7, 2.9], 38]), st: { countdown: COUNT, caseGlow: 0.55 },
+    cam: K([398.9, [6.0, 1.2, 2.2], [3.6, 0.9, 3.0], 40], [402.2, [5.7, 1.0, 2.3], [3.6, 0.7, 3.0], 38]), st: { countdown: COUNT, caseGlow: 0.55 },
     cast: (t) => { const k = smooth((t - 399.2) / 1.6); return [A("darto", 3.6, 3.0, { mode: k < 0.5 ? "stand" : k < 0.9 ? "crouch" : "sit", y: 0, expr: "cry", arms: [null, k < 0.6 ? ARM.phone(1) : ARM.hold(1, "phone")], facing: -1 })]; } }),
   S(134, 402.2, 404.0, "oldtown", "sepia", "An old photo: the teenage Pak Darto with little Bima and the red car. Bima is his brother", {
     cam: K([402.2, [-18, 1.3, 8.4], [-18, 1.25, 11.6], 34], [404.0, [-18, 1.3, 8.8], [-18, 1.25, 11.6], 32]), frame: true, xf: 8,
@@ -70,17 +70,17 @@ export const SEQ5: Shot[] = [
     cast: (t) => [A("darto", 3.6, 3.0, { mode: t < 418.8 ? "sit" : t < 419.4 ? "crouch" : "stand", expr: t < 419 ? "cry" : "determined", arms: [null, ARM.hold(1, "photo")], facing: -1 })] }),
   // SEQ 12: to the tower
   S(140, 420.9, 424.6, "oldtown", "nostalgia", "Bima leads Rian and Lila at a run toward the control tower", {
-    cam: K([420.9, [8, 1.4, -5.2], [30, 2, 0], 44], [424.6, [26, 1.4, -5.2], [50, 3, 0], 44]),
+    cam: (t) => { const x = 10 + 5.2 * (t - 420.9); return { pos: [x + 3.5, 1.4, -6.8], look: [x + 4.5, 1.3, 0.2], fov: 46, roll: 0 }; },
     cast: (t) => { const x = 10 + 5.2 * (t - 420.9); return [A("bima", x + 3, -0.6, { mode: "run", phase: (t * 2.0) % 1, heading: Math.PI / 2, expr: "determined", arms: [null, ARM.point(1, 0.5)] }), A("lila", x + 1.4, 0.9, { mode: "run", phase: (t * 2.1) % 1, heading: Math.PI / 2, expr: "determined" }), A("rian", x, -0.2, { mode: "run", phase: (t * 1.8) % 1, heading: Math.PI / 2, expr: "determined" })]; } }),
   S(141, 424.6, 429.3, "mini", "mini", "On the way they call the residents to follow them to the gate", {
-    cam: K([424.6, [60, 1.6, -6], [20, 1.6, 0], 46], [429.3, [70, 1.8, -5], [30, 1.6, 0], 46]), st: { ...IN, drive: 0 },
-    cast: (t) => [A("lila", 52 + 3 * (t - 424.6) * 0.3, -2, { expr: "determined", arms: [ARM.wave(-1, Math.sin(t * 9)), null], mode: "walk", phase: (t * 1.4) % 1, heading: Math.PI / 2 }),
+    cam: K([424.6, [66, 1.6, -4.0], [50, 1.4, 0], 44], [429.3, [68, 1.7, -4.2], [52, 1.4, 0], 42]), st: { ...IN, shift: 0.08, drive: 0 },
+    cast: (t) => [A("lila", 56 + 0.9 * (t - 424.6), -1.2, { expr: "determined", arms: [ARM.wave(-1, Math.sin(t * 9)), null], mode: "walk", phase: (t * 1.4) % 1, heading: Math.PI / 2 }),
       ...walkers(22, 10, 60, -7, 7, t, { mode: "walk", v: 1.6, dir: Math.PI / 2, expr: (i) => (i % 3 ? "worried" : "determined") })] }),
   S(142, 429.3, 431.7, "mini", "mini", "But the city begins to change", {
     cam: K([429.3, [-80, 60, 90], [20, 10, 0], 42], [431.7, [-76, 56, 86], [20, 10, 0], 40]), st: { ...IN, drive: 0, shift: (t) => 0.35 + 0.3 * smooth((t - 429.4) / 2.2), flicker: 1 }, flashes: [430.4], cull: false }),
   S(143, 431.7, 433.1, "mini", "mini", "Buildings slide", {
-    cam: withShake(K([431.7, [30, 2, 22], [0, 14, 40], 46], [433.1, [30, 2, 21], [0, 15, 40], 46]), (t) => 0.4 + kick([432.0], 2)(t)), st: { ...IN, drive: 0, shift: (t) => 0.65 + 0.35 * smooth((t - 431.8) / 1.0), flicker: 1 }, cull: false,
-    cast: (t) => panic(10, 26, 14, 8, t, 12) }),
+    cam: withShake(K([431.7, [32, 1.8, 3.5], [14, 12, 36], 48], [433.1, [32, 1.8, 3.2], [14, 13, 36], 48]), (t) => 0.4 + kick([432.0], 2)(t)), st: { ...IN, drive: 0, shift: (t) => 0.65 + 0.35 * smooth((t - 431.8) / 1.0), flicker: 1 }, cull: false,
+    cast: (t) => panic(10, 24, 9.5, 5, t, 12) }),
   S(144, 433.1, 434.4, "mini", "mini", "The road splits open", {
     cam: withShake(K([433.1, [12, 3.4, -10], [-6, 0, 4], 50], [434.4, [12, 3.2, -9.5], [-6, 0, 4], 50]), () => 0.5), st: { ...IN, drive: 0, shift: 1, crack: (t) => smooth((t - 433.15) / 0.9), flicker: 1 }, cull: false,
     cast: (t) => panic(8, 0, 0, 10, t, 13) }),

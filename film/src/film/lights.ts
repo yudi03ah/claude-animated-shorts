@@ -47,7 +47,7 @@ export const LIGHTS: Record<LightId, LightPreset> = {
     blob: [0.64, 0.6, 0.62], actorShadow: false, top: "#7d8fae", hor: "#e6cfa8", fog: "#d7c4a4", fogNear: 25, fogFar: 260 },
   warm: { ...base, az: 30, el: 22, lit: [1.42, 1.02, 0.62], shade: [0.2, 0.16, 0.26], lift: [0.06, 0.04, 0.06], charTint: [1.0, 0.86, 0.7], sideTint: [0.92, 0.85, 0.9],
     blob: [0.6, 0.52, 0.55], top: "#3a2a3a", hor: "#8a5a4a", fog: "#5a4040", fogNear: 15, fogFar: 80 },
-  tower: { ...base, az: -50, el: 45, lit: [1.05, 0.88, 0.66], shade: [0.12, 0.12, 0.22], lift: [0.04, 0.035, 0.07], charTint: [1.0, 0.92, 0.82], sideTint: [0.88, 0.86, 1.0],
+  tower: { ...base, az: -50, el: 62, lit: [1.25, 1.02, 0.74], shade: [0.3, 0.26, 0.34], lift: [0.08, 0.06, 0.08], charTint: [1.0, 0.92, 0.82], sideTint: [0.88, 0.86, 1.0],
     blob: [0.5, 0.48, 0.6], top: "#151226", hor: "#3a2c3a", fog: "#2a2234", fogNear: 25, fogFar: 160 },
   alarm: { ...base, az: -30, el: 40, lit: [1.35, 0.42, 0.36], shade: [0.12, 0.05, 0.12], lift: [0.06, 0.01, 0.05], charTint: [1.0, 0.7, 0.68], sideTint: [0.9, 0.75, 0.9],
     blob: [0.5, 0.4, 0.5], top: "#250a14", hor: "#5a1a24", fog: "#3a1020", fogNear: 20, fogFar: 120 },

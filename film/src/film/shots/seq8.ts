@@ -31,8 +31,8 @@ export const SEQ8: Shot[] = [
     cam: K([609.8, [-14, 1.5, 5.6], [-17.4, 1.0, 11.6], 36], [615.0, [-15, 1.3, 7.4], [-17.4, 1.0, 11.6], 30]), st: CALM,
     cast: () => [A("bima", -17.4, 11.6, { expr: "curious", arms: [ARM.hold(-1), ARM.hold(1, "toycar")], facing: 1 })], dof: dof(8, [-17.4, 1.0, 11.6]) }),
   S(198, 615.0, 618.9, "hall", "museum", "He looks at Pak Darto, whose hair is white now", {
-    cam: K([615.0, [-18.4, 1.0, 12.8], [-14.6, 1.4, 8.6], 40], [618.9, [-18.2, 1.0, 12.5], [-14.6, 1.45, 8.6], 36]), st: CALM,
-    cast: () => [A("bima", -17.4, 11.6, { view: "back", heading: 2.4, expr: "curious", arms: [null, ARM.hold(1, "toycar")] }), A("dartoBare", -14.6, 8.6, { expr: "shock", facing: -1 })], dof: dof(7, [-14.6, 1.45, 8.6]) }),
+    cam: K([615.0, [-19.0, 1.25, 12.0], [-14.6, 1.4, 8.6], 40], [618.9, [-18.8, 1.25, 11.8], [-14.6, 1.45, 8.6], 36]), st: CALM,
+    cast: () => [A("bima", -17.6, 11.3, { view: "back", heading: 2.4, expr: "curious", arms: [null, ARM.hold(1, "toycar")] }), A("dartoBare", -14.6, 8.6, { expr: "shock", facing: -1 })], dof: dof(7, [-14.6, 1.45, 8.6]) }),
   S(199, 618.9, 621.5, "hall", "museum", "'Brother, why did you get old?'", {
     cam: K([618.9, [-16.6, 0.95, 10.6], [-17.4, 0.95, 11.6], 30], [621.5, [-16.65, 0.95, 10.65], [-17.4, 0.95, 11.6], 28]), st: CALM,
     cast: (t) => [A("bima", -17.4, 11.6, { expr: "curious", talk: talk(t, [618.9, 621.03]), arms: [null, ARM.hold(1, "toycar")], facing: 1, look: 1 })], dof: dof(13, [-17.4, 0.95, 11.6]) }),
@@ -62,8 +62,8 @@ export const SEQ8: Shot[] = [
     cam: K([643.5, [1.4, 1.6, 3.8], [3.2, 1.2, 1.6], 40], [646.4, [1.6, 1.55, 3.4], [3.2, 1.2, 1.6], 36]), st: { door: 1, tubes: 1.6, core: 0 },
     cast: (t) => [A("rian", 2.8, 2.2, { expr: "curious", heading: 0.8, arms: [null, t < 644.8 ? ARM.reach(1, 0.5, 0.6) : ARM.hold(1, "photo")] })], dof: dof(8, [2.9, 1.3, 2.0]) }),
   S(207, 646.4, 649.3, "lab", "lab", "The photo: Wiratma smiling with his two boys", {
-    cam: K([646.4, [3.2, 1.6, 3.6], [2.8, 1.25, 2.2], 26], [649.3, [3.15, 1.55, 3.4], [2.8, 1.25, 2.2], 22]), st: { door: 1, tubes: 1.6, core: 0 },
-    cast: () => [A("rian", 2.8, 2.2, { expr: "warm", view: "back", heading: Math.PI + 0.3, arms: [ARM.hold(-1), ARM.hold(1, "photo")] })], dof: dof(10, [2.8, 1.25, 2.3]) }),
+    cam: K([646.4, [1.5, 1.45, 1.1], [2.85, 1.12, 2.25], 40], [649.3, [1.6, 1.43, 1.2], [2.85, 1.12, 2.25], 36]), st: { door: 1, tubes: 1.6, core: 0 },
+    cast: () => [A("rian", 2.8, 2.2, { expr: "warm", arms: [ARM.hold(-1), ARM.hold(1, "photo")], facing: -1 })], dof: dof(10, [2.85, 1.08, 2.25]) }),
   S(208, 649.3, 652.4, "lab", "lab", "On the back: handwriting", {
     cam: K([649.3, [2.0, 1.4, 2.4], [2.0, 1.0, 1.8], 34], [652.4, [2.0, 1.35, 2.3], [2.0, 1.0, 1.8], 30]), st: { door: 1, tubes: 1.6, core: 0 },
     fx: () => [{ key: "scribble", cw: 768, ch: 512, draw: (p) => fxScribble(p, 5), x: 2.0, y: 0.87, z: 1.8, w: 0.36, h: 0.24, flat: true, rot: 0.08, color: [1, 0.97, 0.9] }], dof: dof(8, [2.0, 0.87, 1.8]) }),
@@ -74,7 +74,7 @@ export const SEQ8: Shot[] = [
     cam: K([656.5, [3.6, 1.6, 3.6], [2.8, 1.5, 2.2], 30], [661.2, [3.4, 1.6, 3.3], [2.8, 1.5, 2.2], 26]), st: { door: 1, tubes: 1.4, core: 0 },
     cast: () => [A("rian", 2.8, 2.2, { expr: "curious", arms: [ARM.hold(-1), ARM.hold(1, "photo")], facing: 1, look: -1 })], dof: dof(12, [2.8, 1.5, 2.2]) }),
   S(211, 661.2, 663.1, "lab", "lab", "A small smile", {
-    cam: K([661.2, [3.3, 1.58, 3.2], [2.8, 1.52, 2.2], 26], [663.1, [3.25, 1.58, 3.1], [2.8, 1.52, 2.2], 24]), st: { door: 1, tubes: 1.4, core: 0 },
+    cam: K([661.2, [3.5, 1.5, 3.5], [2.8, 1.45, 2.2], 30], [663.1, [3.45, 1.5, 3.4], [2.8, 1.45, 2.2], 28]), st: { door: 1, tubes: 1.4, core: 0 },
     cast: () => [A("rian", 2.8, 2.2, { expr: "smile", arms: [ARM.hold(-1), ARM.hold(1, "photo")], facing: 1 })], dof: dof(13, [2.8, 1.52, 2.2]) }),
   S(212, 663.1, 666.7, "lab", "lab", "He closes the book and walks home with Lila", {
     cam: K([663.1, [3.6, 1.6, -1.4], [-2, 1.4, 2.8], 46], [666.7, [3.2, 1.6, -0.8], [-5.6, 1.4, 3.0], 46]), st: { door: 1, tubes: 1.4, core: 0 },

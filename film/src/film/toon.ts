@@ -1223,7 +1223,8 @@ export const headCard = (p: Pen, o: Outfit, fo: FrontOpts, zoom = 1) => {
 /** detailed giant eye for the ending (900 x 600): open 0..1 (lids), look -1..1 */
 export const fxEye = (p: Pen, open: number, look = 0, col = "#5a7fa8") => {
   const g = p.g, cx = 450, cy = 300, rx = 330, ry = 200 * Math.max(0.02, open);
-  g.fillStyle = "#fef9f6"; g.fillRect(0, 0, 900, 600);
+  g.clearRect(0, 0, 900, 600);
+  p.poly(ellPts(cx, cy + 6, 438, 270), "#fef9f6", 0); // the skin round the eye (an almond patch, the rest of the card is empty)
   if (open > 0.03) {
     p.ell(cx, cy, rx, ry, "#fbfbff", 0);
     p.clip(ellPts(cx, cy, rx, ry), () => {

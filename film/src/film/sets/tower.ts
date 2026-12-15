@@ -42,7 +42,7 @@ SETS.tower = (): FilmSet => {
   const beyond = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, 1.0, 1.3), fog: false });
   for (const [z0, z1] of [[-3.2, -1.2], [0.6, 2.6]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2, 3), beyond); p.position.set(5.3, 4.5, (z0 + z1) / 2); p.rotation.y = -Math.PI / 2; group.add(p);
     b.add(boxGeo(V(4.9, 2.9, z0), V(5.1, 3.0, z1)), col("#5a4a3a")); b.add(boxGeo(V(4.9, 6.0, z0), V(5.1, 6.1, z1)), col("#5a4a3a")); b.add(boxGeo(V(4.95, 3, (z0 + z1) / 2 - 0.04), V(5.05, 6, (z0 + z1) / 2 + 0.04)), col("#3a3d47")); }
-  b.add(new THREE.PlaneGeometry(10, 10).rotateX(Math.PI / 2).translate(0, 26, 0), col("#3a3236"));
+  const ceilM = new THREE.Mesh(new THREE.PlaneGeometry(10, 10).rotateX(Math.PI / 2).translate(0, 26, 0), col("#3a3236")); group.add(ceilM); // no shadow: the key light reads as the shaft's lamps
   // steel bracing + platforms + stairs
   const steel = phong("#4f5866", "#a8b4c4", 40);
   const beamB = (a: THREE.Vector3, c: THREE.Vector3, w = 0.22) => { const d = c.clone().sub(a), g = new THREE.BoxGeometry(w, d.length(), w); g.applyMatrix4(new THREE.Matrix4().compose(a.clone().add(c).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize()), V(1, 1, 1))); b.add(g, steel); };
@@ -94,6 +94,11 @@ SETS.tower = (): FilmSet => {
   for (let i = 0; i < 40; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.3 + hash(i, 1) * 0.4, 0.15 + hash(i, 2) * 0.2, 0.25 + hash(i, 3) * 0.3), brickM); d.visible = false; group.add(d); debris.push(d); }
   b.build(group);
   group.traverse((o) => { if ((o as THREE.Mesh).isMesh && !o.layers.isEnabled(NOINK)) { o.castShadow = true; o.receiveShadow = true; } });
+  ceilM.castShadow = false;
+  // the brick walls only receive (they would shade the whole shaft), warm pools under the cage lamps
+  group.children.forEach((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.material === brickM) m.castShadow = false; });
+  const poolM = new THREE.MeshBasicMaterial({ map: softDisc(), color: new THREE.Color(0.5, 0.34, 0.16), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  for (const [x, z] of [[-3.6, -2], [3.4, 3.4], [0, -3.2], [-3.2, 3]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 4.5).rotateX(-Math.PI / 2), poolM); p.position.set(x, 0.03, z); p.layers.set(NOINK); group.add(p); }
   const tmpV = V(0, 0, 0);
   return {
     group,
