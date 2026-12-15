@@ -12,7 +12,7 @@ const SEG = Number(segF), OUT = path.resolve("out/segments"); fs.mkdirSync(OUT, 
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const chromiumOptions = { gl: "swangle" };
 const log = (o) => fs.appendFileSync(path.join(OUT, "render.log"), JSON.stringify({ at: new Date().toISOString(), ...o }) + "\n");
-const frames = (f) => { try { return Number(execFileSync("ffprobe", ["-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f]).toString().trim()); } catch { return -1; } };
+const frames = (f) => { try { return parseInt(execFileSync("ffprobe", ["-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f]).toString().trim(), 10); } catch { return -1; } };
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.tsx"), publicDir: path.resolve("public") });
 const puppeteerInstance = await openBrowser("chrome", { browserExecutable, chromiumOptions });
 const composition = await selectComposition({ serveUrl, id: "Film", puppeteerInstance });
