@@ -61,9 +61,9 @@ export const SEQ8: Shot[] = [
   S(206, 643.5, 646.4, "lab", "lab", "Before leaving the research room, Rian finds one last photo of Wiratma", {
     cam: K([643.5, [1.4, 1.6, 3.8], [3.2, 1.2, 1.6], 40], [646.4, [1.6, 1.55, 3.4], [3.2, 1.2, 1.6], 36]), st: { door: 1, tubes: 1.6, core: 0 },
     cast: (t) => [A("rian", 2.8, 2.2, { expr: "curious", heading: 0.8, arms: [null, t < 644.8 ? ARM.reach(1, 0.5, 0.6) : ARM.hold(1, "photo")] })], dof: dof(8, [2.9, 1.3, 2.0]) }),
-  S(207, 646.4, 649.3, "lab", "lab", "The photo: Wiratma smiling with his two boys", {
-    cam: K([646.4, [1.5, 1.45, 1.1], [2.85, 1.12, 2.25], 40], [649.3, [1.6, 1.43, 1.2], [2.85, 1.12, 2.25], 36]), st: { door: 1, tubes: 1.6, core: 0 },
-    cast: () => [A("rian", 2.8, 2.2, { expr: "warm", arms: [ARM.hold(-1), ARM.hold(1, "photo")], facing: -1 })], dof: dof(10, [2.85, 1.08, 2.25]) }),
+  S(207, 646.4, 649.3, "lab", "sepia", "The photo: Wiratma long ago, smiling proudly beside his new machine", {
+    cam: K([646.4, [1.5, 1.42, 1.8], [1.6, 1.32, -2.6], 38], [649.3, [1.5, 1.42, 1.45], [1.6, 1.32, -2.6], 37]), frame: true, xf: 8, st: { panel: 1, core: 0.6, tubes: 1.6 },
+    cast: () => [A("wiratma", 1.6, -2.6, { expr: "smile", arms: [ARM.hip(-1), ARM.hip(1)], facing: 1, blink: 0 })] }),
   S(208, 649.3, 652.4, "lab", "lab", "On the back: handwriting", {
     cam: K([649.3, [2.0, 1.4, 2.4], [2.0, 1.0, 1.8], 34], [652.4, [2.0, 1.35, 2.3], [2.0, 1.0, 1.8], 30]), st: { door: 1, tubes: 1.6, core: 0 },
     fx: () => [{ key: "scribble", cw: 768, ch: 512, draw: (p) => fxScribble(p, 5), x: 2.0, y: 0.87, z: 1.8, w: 0.36, h: 0.24, flat: true, rot: 0.08, color: [1, 0.97, 0.9] }], dof: dof(8, [2.0, 0.87, 1.8]) }),
