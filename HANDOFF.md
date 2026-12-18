@@ -81,7 +81,8 @@ blender -b -t 4 -P anim/build.py        # build/anim/scenes/guard-office|vigil.b
 rm -rf build/anim/cast && node anim/cast.mjs   # gambar pose karakter per frame (toon.ts)
 blender -b -t 4 -P anim/render.py -- [set=vigil] [frames=1366-1516] [scale=0.5 spp=4 out=DIR]
 .venv/bin/python anim/post.py           # subtitle, kilat potong, SFX, mix, Preview.mp4
-blender -b -t 4 -P anim/compare.py      # A (Codex) vs B (anime golden hour), build/anim/compare/AB.jpg
+blender -b -t 4 -P anim/compare.py      # A (Codex) vs B (anime golden hour) PNG
+.venv/bin/python anim/sheet.py          # build/anim/compare/AB.jpg
 ```
 
 - `timeline.py` memuat semua shot, kunci kamera (lensa, fokus, easing), mood cahaya, prop (pintu, gagang, ketukan, kertas, layar timer) dan cast. Ubah di sini lalu jalankan ulang build, cast dan render.
