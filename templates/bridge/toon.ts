@@ -437,7 +437,7 @@ export type FrontOpts = {
     round?: boolean;
     onHand?: (side: "left" | "right", position: P2) => void;
     face?: Partial<(typeof FACE)["neutral"]>;
-    limbs?: Partial<Record<"left" | "right", { hand?: P2; elbow?: P2; knee?: P2; foot?: P2 }>>;
+    limbs?: Partial<Record<"left" | "right", { hand?: P2; elbow?: P2; knee?: P2; foot?: P2; front?: boolean; over?: boolean }>>;
   };
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
@@ -517,7 +517,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; over?: boolean };
   const arms: Arm[] = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
@@ -543,6 +543,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const limb = opts.rig?.limbs?.[i ? "right" : "left"];
     if (limb?.elbow) pts[1] = limb.elbow;
     if (limb?.hand) pts[2] = limb.hand;
+    if (limb?.front) arms[i].front = true;   // in front of the torso, behind the head
+    if (limb?.over) arms[i].over = true;     // in front of the head (wipe brow, cup ear)
     opts.rig?.onHand?.(i ? "right" : "left", rotAbout(pts[2], rad(A), [300, hipY]));
   });
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
@@ -555,7 +557,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const s0: P2 = [tcx - 0.75 * T.a, torsoBot - 0.2 * HH];
     p.band([s0, [s0[0] - Math.sin(rad(25)) * 0.8 * HH, s0[1] + Math.cos(rad(25)) * 0.8 * HH]], "#c9ccd2", 3 * u, 1.2 * u, "round");
   }
-  for (const a of arms) if (!a.front) drawArm(a);
+  for (const a of arms) if (!a.front && !a.over) drawArm(a);
   // torso / dress: shaded fill -> clothing clipped to it -> thick-thin ink ring
   if (dress) {
     const D: Blob = { a: 0.5 * W * 0.98, b: 0.5 * ((sole - 0.35 * HH) - (chin - 0.2 * HH)), nTop: 2.0, nBot: 3.0, egg: 0.35, asym: 0.03 * facing, rot: 0, noise: 0.006, seed: seed + 9 };
@@ -585,7 +587,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.inkRing(tp, ow, thick);
   }
   // in front of the body: hands holding props
-  for (const a of arms) if (a.front) {
+  for (const a of arms) if (a.front && !a.over) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
     if (prop === "icecream") {
@@ -616,6 +618,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", opts.rig);
+  p.rot = A ? [rad(A), 300, hipY] : null;
+  for (const a of arms) if (a.over) drawArm(a);
   p.rot = null;
 };
 

@@ -10,3 +10,8 @@ build/*/*
 !build/*/*.blend
 !build/*/*.json
 !build/*/*.jpg
+*.blend1
+!build/anim/
+!build/anim/scenes/
+!build/anim/compare/
+!build/anim/Preview.mp4

@@ -4,30 +4,111 @@
   "sha256": "f8adb45dccc13adec64121d9d88262ef44d917a697dcde9d55430c694987f205",
   "approximate_seconds": [
     [
-      0,
+      0.16,
       "01-contract",
-      "Tawaran Rp1 miliar untuk menjaga pintu selama tujuh hari"
+      "Kalau seseorang menawarkanmu 1 miliar rupiah hanya untuk menjaga sebuah pintu selama 7 hari,"
     ],
-    [6, "01-contract", "Pria menerima pekerjaan tanpa tahu isi ruangan"],
-    [11.5, "02-watch", "Satu aturan. Jangan pernah buka pintu"],
-    [17.5, "02-watch", "Hari pertama normal"],
-    [20, "02-watch", "Malam kedua terdengar ketukan dari dalam"],
-    [24.5, "02-watch", "Hari ketiga terdengar panggilan namanya"],
-    [28, "02-watch", "Hari kelima terdengar ibunya menangis"],
-    [32.5, "02-watch", "Pria bertahan demi imbalan"],
-    [36.5, "02-watch", "Sisa lima menit, ketukan berhenti"],
-    [41.5, "02-watch", "Kertas diselipkan lewat celah bawah pintu"],
     [
-      44.5,
+      4.89,
+      "01-contract",
+      "apakah kamu akan menerimanya?"
+    ],
+    [
+      6.88,
+      "01-contract",
+      "Seorang pria langsung menerima pekerjaan ini,"
+    ],
+    [
+      9.18,
+      "01-contract",
+      "tanpa mengetahui apa yang ada di balik pintu itu."
+    ],
+    [
+      12.0,
       "02-watch",
-      "Pria membaca pesan lalu membuka pintu dan berlari masuk"
+      "Dia hanya diberikan satu aturan sederhana."
     ],
-    [48.5, "02-watch", "Tulisan pada kertas"],
-    [50.5, "03-inside", "Bro, kamu dibayar berapa?"],
     [
-      52.5,
+      14.72,
+      "02-watch",
+      "Apapun yang terjadi,"
+    ],
+    [
+      15.84,
+      "02-watch",
+      "jangan pernah membukanya."
+    ],
+    [
+      18.01,
+      "02-watch",
+      "Pada hari pertama, semuanya berjalan normal."
+    ],
+    [
+      20.38,
+      "02-watch",
+      "Namun, pada malam kedua, dia mulai mendengar suara seseorang mengetuk dari dalam."
+    ],
+    [
+      24.99,
+      "02-watch",
+      "Di hari ketiga, seseorang mulai memanggil namanya."
+    ],
+    [
+      28.03,
+      "02-watch",
+      "Bahkan pada hari kelima, dia mendengar suara ibunya menangis meminta pertolongan."
+    ],
+    [
+      32.67,
+      "02-watch",
+      "Tapi karena nggak mau kehilangan 1 miliar rupiah, dia tetap mengabaikannya."
+    ],
+    [
+      36.73,
+      "02-watch",
+      "Hingga akhirnya, tepat"
+    ],
+    [
+      37.95,
+      "02-watch",
+      "5 menit sebelum pekerjaannya selesai,"
+    ],
+    [
+      40.48,
+      "02-watch",
+      "ketukan itu berhenti."
+    ],
+    [
+      41.85,
+      "02-watch",
+      "Dan sebuah kertas diselipkan dari bawah pintu."
+    ],
+    [
+      45.08,
+      "02-watch",
+      "Ketika membacanya, pria itu langsung membuka pintu dan berlari masuk."
+    ],
+    [
+      48.83,
+      "03-inside",
+      "Ternyata, tulisan di kertas itu berbunyi:"
+    ],
+    [
+      50.94,
+      "03-inside",
+      "Bro,"
+    ],
+    [
+      51.55,
+      "03-inside",
+      "kamu dibayar berapa?"
+    ],
+    [
+      52.97,
       "03-inside",
       "Soalnya, aku dibayar 2 miliar buat bikin kamu membuka pintu ini."
     ]
-  ]
+  ],
+  "measured": "Phrase starts from VAD on voice.wav (whisper-small via sherpa-onnx, text corrected by hand). Word timings: guard/words.json",
+  "transcript": "Kalau seseorang menawarkanmu 1 miliar rupiah hanya untuk menjaga sebuah pintu selama 7 hari, apakah kamu akan menerimanya? Seorang pria langsung menerima pekerjaan ini, tanpa mengetahui apa yang ada di balik pintu itu. Dia hanya diberikan satu aturan sederhana. Apapun yang terjadi, jangan pernah membukanya. Pada hari pertama, semuanya berjalan normal. Namun, pada malam kedua, dia mulai mendengar suara seseorang mengetuk dari dalam. Di hari ketiga, seseorang mulai memanggil namanya. Bahkan pada hari kelima, dia mendengar suara ibunya menangis meminta pertolongan. Tapi karena nggak mau kehilangan 1 miliar rupiah, dia tetap mengabaikannya. Hingga akhirnya, tepat 5 menit sebelum pekerjaannya selesai, ketukan itu berhenti. Dan sebuah kertas diselipkan dari bawah pintu. Ketika membacanya, pria itu langsung membuka pintu dan berlari masuk. Ternyata, tulisan di kertas itu berbunyi: Bro, kamu dibayar berapa? Soalnya, aku dibayar 2 miliar buat bikin kamu membuka pintu ini."
 }

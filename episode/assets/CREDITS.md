@@ -14,7 +14,7 @@ Pertahankan atribusi ini bersama karya yang didistribusikan. Lisensi MIT kode ti
 
 ## Kenney dan pencahayaan
 
-[Kenney](https://kenney.nl), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [salinan GLB](https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d). City Kit Commercial (building-n dan building-k), City Kit Roads (road-straight), Factory Kit (pipe-large-long), Furniture Kit (wall dan floorFull).
+[Kenney](https://kenney.nl), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [salinan GLB](https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d). City Kit Commercial (building-n dan building-k), City Kit Roads (road-straight), Factory Kit (pipe-large-long), Furniture Kit (wall, floorFull, dan wallWindowSlide sebagai jendela golden hour di dinding kiri, dipasang lewat Boolean oleh anim/look.py).
 
 [Venice Sunset](https://polyhaven.com/a/venice_sunset), Poly Haven, CC0. [Salinan HDR 1K](https://github.com/mrdoob/three.js/blob/dev/examples/textures/equirectangular/venice_sunset_1k.hdr).
 

@@ -66,3 +66,38 @@ Koleksi lama memuat karakter dan contoh, tanpa model siap pakai untuk fasilitas 
 | Penyajian | waitress-table-on-wheels memiliki tiga tingkat dan roda, hospital-table-on-wheels hanya satu permukaan, shopping-cart kurang sesuai untuk baki. |
 
 QC mencakup tiga sudut per file. Eksterior modular masih bergaya sederhana dan tidak memiliki interior gedung di balik setiap kaca. Set sel dan koridor terpisah, demikian juga kantor dan dapur. Gabungkan sebelum mengambil gambar menembus pintu antarset. Ruang penjaga sudah tersambung. Foto adalah bukti kerja horizontal. Detail kecil dapat melunak akibat denoise. Kamera vertikal, gerak, perubahan hari dan malam, dan sinkronisasi akhir belum dibuat.
+
+# Animasi GUARD • preview 540x960
+
+Episode GUARD sudah dianimasikan penuh dari tiga set guard tanpa menimpa file di `episode/build/guard/`. Hasil: `episode/build/anim/Preview.mp4` (540x960, 30 fps, 9:16, 56,31 detik, suara asli `guard/voice.wav` tanpa diubah). Render final 1080p belum dibuat.
+
+## Pipeline
+
+Semua skrip di `episode/anim/`. Jalankan dari `episode/`.
+
+```bash
+.venv/bin/python anim/align.py          # guard/words.json dari transkrip + VAD
+blender -b -t 4 -P anim/build.py        # build/anim/scenes/guard-office|vigil.blend + poses-*.json
+rm -rf build/anim/cast && node anim/cast.mjs   # gambar pose karakter per frame (toon.ts)
+blender -b -t 4 -P anim/render.py -- [set=vigil] [frames=1366-1516] [scale=0.5 spp=4 out=DIR]
+.venv/bin/python anim/post.py           # subtitle, kilat potong, SFX, mix, Preview.mp4
+blender -b -t 4 -P anim/compare.py      # A (Codex) vs B (anime golden hour), build/anim/compare/AB.jpg
+```
+
+- `timeline.py` memuat semua shot, kunci kamera (lensa, fokus, easing), mood cahaya, prop (pintu, gagang, ketukan, kertas, layar timer) dan cast. Ubah di sini lalu jalankan ulang build, cast dan render.
+- `look.py` menerapkan look B: material premium, jendela Kenney di dinding kiri, matahari golden hour, HDRI, dan compositor (Kuwahara, garis tinta selektif dari normal dan depth, glow, grade per mood, vignette). Freestyle dimatikan karena 6 detik per frame.
+- Mood: golden (kantor dan hari 1), dusk, night mulai 35,6 detik. Motion blur mati. DOF ringan dengan rack focus.
+- Karakter tetap kartu 2.5D dari `toon.ts`. Perubahan `toon.ts` hanya aditif: opsi `front` dan `over` pada lengan.
+- `render.py` melewati PNG yang sudah ada, jadi render dapat dilanjutkan. Hapus `build/anim/frames` bila timeline berubah. Selalu hapus `build/anim/cast` sebelum `cast.mjs` agar indeks pose tidak bergeser.
+- SFX disintesis oleh `templates/audio` (ketukan, langkah, kertas, gagang logam, derit, ambience). Loudness akhir -14 LUFS.
+
+## Cloud tanpa Blender
+
+Cloud ini tidak memiliki biner Blender dan download.blender.org diblokir. Dipakai modul `bpy==4.3.0` di venv Python 3.11 dengan pembungkus `blender` kecil yang meniru `blender -b -t N -P skrip -- arg`. Peringatan "file written by newer Blender" aman. Di mesin dengan Blender 4.3 asli, perintah di atas berjalan langsung.
+
+## Kendala yang diketahui
+
+- Satu kata narasi tidak jelas pada ASR ("Apakah kamu akan menerimanya?"). Periksa `guard/words.json` bila subtitle meleset.
+- Waktu kata diperkirakan dari VAD dan suku kata, bukan timestamp kata ASR. Toleransi sekitar 0,1 detik.
+- Render sekitar 8,5 detik per frame di 4 CPU (sekitar 4 jam untuk 1690 frame). Pecah per rentang frame bila batas waktu perintah pendek.
+- Karakter masih kartu billboard. Dari sudut tajam ke samping, kartu terlihat tipis. Jaga kamera tetap dekat arah depan kartu.
