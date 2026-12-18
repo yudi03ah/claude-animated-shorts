@@ -88,8 +88,9 @@ blender -b -t 4 -P anim/compare.py      # A (Codex) vs B (anime golden hour), bu
 - `look.py` menerapkan look B: material premium, jendela Kenney di dinding kiri, matahari golden hour, HDRI, dan compositor (Kuwahara, garis tinta selektif dari normal dan depth, glow, grade per mood, vignette). Freestyle dimatikan karena 6 detik per frame.
 - Mood: golden (kantor dan hari 1), dusk, night mulai 35,6 detik. Motion blur mati. DOF ringan dengan rack focus.
 - Karakter tetap kartu 2.5D dari `toon.ts`. Perubahan `toon.ts` hanya aditif: opsi `front` dan `over` pada lengan.
+- Twist dijaga: sebelum `REVEAL_AT` (52,95 detik) kartu `inside` disembunyikan dan papan Rp2.000.000.000 diganti layar mati.
 - `render.py` melewati PNG yang sudah ada, jadi render dapat dilanjutkan. Hapus `build/anim/frames` bila timeline berubah. Selalu hapus `build/anim/cast` sebelum `cast.mjs` agar indeks pose tidak bergeser.
-- SFX disintesis oleh `templates/audio` (ketukan, langkah, kertas, gagang logam, derit, ambience). Loudness akhir -14 LUFS.
+- SFX disintesis oleh `templates/audio` (ketukan, langkah, kertas, gagang logam, derit, ambience). Loudness akhir sekitar -16 LUFS integrated, puncak -1,3 dBFS (loudnorm satu lintasan, target -14).
 
 ## Cloud tanpa Blender
 

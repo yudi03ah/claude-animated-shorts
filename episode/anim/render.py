@@ -33,6 +33,18 @@ def tex_node(mat):
     return next(n for n in mat.node_tree.nodes if n.type == "TEX_IMAGE")
 
 
+def screen_off():
+    """Dark, blank screen texture (switched-off board) written once next to the cast art."""
+    path = ROOT / "build/anim/screen_off.png"
+    if not path.exists():
+        img = b.data.images.new("screen_off", 64, 36)
+        img.pixels = [0.004, 0.012, 0.018, 1.0] * (64 * 36)
+        img.filepath_raw = str(path)
+        img.file_format = "PNG"
+        img.save()
+    return path
+
+
 def swap(mat_name, path, cache={}):
     m = b.data.materials.get(mat_name)
     if not m:
@@ -58,7 +70,7 @@ for kind in SETS:
         s.cycles.samples = int(A["spp"])
     roles = [o.name[5:] for o in s.objects if o.name.startswith("Cast.") and not o.hide_render]
     mats = {r: next(sl.material.name for sl in b.data.objects["Cast." + r].material_slots) for r in roles}
-    orig = {n: tex_node(b.data.materials[n]).image.filepath for n in ("print.pact0.1", "print.note0.18", "print.warning0.82")
+    orig = {n: tex_node(b.data.materials[n]).image.filepath for n in ("print.pact0.1", "print.note0.18", "print.warning0.82", "print.deal0.82")
             if b.data.materials.get(n)}
     for f in wanted(s.frame_start, s.frame_end):
         dest = OUT / f"{f:04d}.png"
@@ -79,6 +91,12 @@ for kind in SETS:
         for mat, at, art in T.SCREEN_SWAP:
             if mat in orig:
                 swap(mat, ROOT / "build/art" / f"{art}.png" if tt >= at else Path(b.path.abspath(orig[mat])))
+        # keep the twist hidden: inside man and the 2 miliar board stay dark until the reveal shot
+        hidden = tt < T.REVEAL_AT
+        if "Cast.inside" in s.objects:
+            s.objects["Cast.inside"].hide_render = hidden
+        if "print.deal0.82" in orig:
+            swap("print.deal0.82", screen_off() if hidden else Path(b.path.abspath(orig["print.deal0.82"])))
         s.render.filepath = str(dest)
         b.ops.render.render(write_still=True)
         print(f"FRAME {f} {time.time() - t0:.1f}s", flush=True)

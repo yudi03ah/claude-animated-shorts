@@ -153,6 +153,7 @@ PAPER = [  # (t, x, y, z, rot_z_deg, flat) ; None = follow hero right hand
 ]
 PAPER_HAND = (44.55, 47.55)  # in hero's right hand
 PAPER_DROP = [(47.55, None), (47.95, (0.32, 3.84, 0.002), 5.0, "in")]
+REVEAL_AT = 52.95  # B11 start: inside man and 2 miliar board first appear
 SCREEN_SWAP = [("print.warning0.82", 37.55, "timer")]
 
 # ---------------------------------------------------------------- characters
