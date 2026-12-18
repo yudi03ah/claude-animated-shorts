@@ -1,0 +1,14 @@
+{
+  "name": "episode",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "blender -b -t 4 --python-exit-code 1 -P verify.py",
+    "render": "bash render.sh"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

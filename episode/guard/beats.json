@@ -1,0 +1,33 @@
+{
+  "source": "voice.wav",
+  "language": "id",
+  "sha256": "f8adb45dccc13adec64121d9d88262ef44d917a697dcde9d55430c694987f205",
+  "approximate_seconds": [
+    [
+      0,
+      "01-contract",
+      "Tawaran Rp1 miliar untuk menjaga pintu selama tujuh hari"
+    ],
+    [6, "01-contract", "Pria menerima pekerjaan tanpa tahu isi ruangan"],
+    [11.5, "02-watch", "Satu aturan. Jangan pernah buka pintu"],
+    [17.5, "02-watch", "Hari pertama normal"],
+    [20, "02-watch", "Malam kedua terdengar ketukan dari dalam"],
+    [24.5, "02-watch", "Hari ketiga terdengar panggilan namanya"],
+    [28, "02-watch", "Hari kelima terdengar ibunya menangis"],
+    [32.5, "02-watch", "Pria bertahan demi imbalan"],
+    [36.5, "02-watch", "Sisa lima menit, ketukan berhenti"],
+    [41.5, "02-watch", "Kertas diselipkan lewat celah bawah pintu"],
+    [
+      44.5,
+      "02-watch",
+      "Pria membaca pesan lalu membuka pintu dan berlari masuk"
+    ],
+    [48.5, "02-watch", "Tulisan pada kertas"],
+    [50.5, "03-inside", "Bro, kamu dibayar berapa?"],
+    [
+      52.5,
+      "03-inside",
+      "Soalnya, aku dibayar 2 miliar buat bikin kamu membuka pintu ini."
+    ]
+  ]
+}

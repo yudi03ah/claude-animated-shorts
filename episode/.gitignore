@@ -1,0 +1,12 @@
+node_modules/
+oidn-*/
+.venv/
+__pycache__/
+build/*
+!build/cell/
+!build/guard/
+!build/*.jpg
+build/*/*
+!build/*/*.blend
+!build/*/*.json
+!build/*/*.jpg

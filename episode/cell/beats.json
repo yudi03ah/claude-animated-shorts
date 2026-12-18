@@ -1,0 +1,18 @@
+{
+  "source": null,
+  "premise": "Rp10 juta per 24 jam dalam sel tanpa jam dan jendela",
+  "sets": [
+    "01-campus",
+    "02-registration",
+    "03-corridor",
+    "04-cell",
+    "05-control",
+    "06-food",
+    "07-payment"
+  ],
+  "mealCount": 90,
+  "assumedMealsPerDay": 3,
+  "elapsedMinutesPerMeal": 30,
+  "assumedDays": 30,
+  "actualHours": 45
+}
